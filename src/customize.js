@@ -8,6 +8,7 @@
 import { getSettings, saveSettings } from './config.js';
 import { isOn, onStart, onStop, whenOn } from './power.js';
 import { element, t, within } from './dom.js';
+import { hexField } from '../lib/hex-field.js';
 
 const PANEL_ID = 'imsg-customize';
 const STYLE_ID = 'imsg-custom-style';
@@ -417,6 +418,9 @@ function buildControl(control, refresh) {
     }
     input.id = id;
     row.append(label, input);
+    if (control.type === 'color') {
+        row.append(hexField(input, { prefix: 'imsg', label: t(control.label) }));
+    }
     if (output) {
         row.append(output);
     }
